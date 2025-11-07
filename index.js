@@ -62,14 +62,12 @@
         if (typeof Uint8Array.prototype.slice !== 'function') {
           return function(n) {
             var bytes = new Uint8Array(n);
-            crypt0.getRandomValues(bytes);
-            return Array.from(bytes);
+            return Array.from(crypt0.getRandomValues(bytes));
           };
         }
         return function(n) {
           var bytes = new Uint8Array(n);
-          crypt0.getRandomValues(bytes);
-          return bytes;
+          return crypt0.getRandomValues(bytes);
         };
       }
     }
